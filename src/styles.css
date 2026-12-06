@@ -5,6 +5,9 @@
 :root {
   --pearl: #fffaf6;
   --cream: #f7ede4;
+  /* Tono de las orillas: la página se funde en él arriba y abajo, y es el mismo
+     de la barra del navegador (theme-color en index.html) y del fondo base */
+  --edge: #a6898b;
   --powder: #d9a3ae;
   --blush: #f3d3d6;
   --rose: #b4697d;
@@ -34,12 +37,17 @@ body {
    así nunca aparece de golpe ni encoge el ancho de la página. */
 html {
   scrollbar-width: none;
+  /* Mismo tono que los bordes de la página: es lo que el teléfono muestra en
+     las zonas de la barra de estado, la barra de gestos y el rebote */
+  background: var(--edge);
+  overscroll-behavior: none;
 }
 html::-webkit-scrollbar {
   display: none;
 }
 body {
-  background: var(--cream);
+  background: transparent;
+  overscroll-behavior: none;
   color: var(--ink);
   font-family: var(--sans);
   font-weight: 400;
@@ -64,10 +72,19 @@ img {
 .bg {
   position: fixed;
   inset: 0;
+  /* cubre también la zona de las barras del navegador del teléfono */
+  min-height: 100lvh;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #efdcd8;
+  background: var(--edge);
+}
+/* Fundido de orillas: arriba y abajo la página termina en el tono --edge */
+.bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--edge) 0%, rgb(166 137 139 / 0.55) 3.5%, rgb(166 137 139 / 0) 11%, rgb(166 137 139 / 0) 89%, rgb(166 137 139 / 0.55) 96.5%, var(--edge) 100%);
 }
 .bg__photo,
 .bg__bokeh {
