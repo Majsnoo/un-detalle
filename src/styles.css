@@ -79,12 +79,25 @@ img {
   pointer-events: none;
   background: var(--edge);
 }
-/* Fundido de orillas: arriba y abajo la página termina en el tono --edge */
+/* Fundido de orillas: arriba y abajo la página termina en el tono --edge.
+   El de abajo se ancla al borde de la zona visible (svh), no al alto del fondo:
+   en el iPhone el fondo es más alto que lo visible (sigue bajo la barra de
+   Safari) y, medido en %, el fundido quedaba escondido y se veía una franja. */
 .bg::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, var(--edge) 0%, rgb(166 137 139 / 0.55) 3.5%, rgb(166 137 139 / 0) 11%, rgb(166 137 139 / 0) 89%, rgb(166 137 139 / 0.55) 96.5%, var(--edge) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--edge) 0,
+    rgb(166 137 139 / 0.55) 3.5svh,
+    rgb(166 137 139 / 0) 11svh,
+    rgb(166 137 139 / 0) 80svh,
+    rgb(166 137 139 / 0.6) 92svh,
+    var(--edge) 99svh,
+    var(--edge) 100%
+  );
 }
 .bg__photo,
 .bg__bokeh {
