@@ -597,24 +597,6 @@ img {
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(150, 100, 90, 0.18), transparent);
 }
-.letter__fold {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 50%;
-  background: linear-gradient(180deg, #f8efe6, #f2e4d8);
-  backface-visibility: hidden;
-  z-index: 3;
-  pointer-events: none;
-}
-.letter__fold--top {
-  top: 0;
-  transform-origin: bottom center;
-}
-.letter__fold--bottom {
-  bottom: 0;
-  transform-origin: top center;
-}
 .letter__body {
   position: relative;
   z-index: 1;
