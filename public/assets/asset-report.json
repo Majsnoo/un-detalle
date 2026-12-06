@@ -1,0 +1,418 @@
+{
+ "flowers/babys-breath": {
+  "path": "assets/flowers/babys-breath.webp",
+  "width": 175,
+  "height": 134,
+  "anchorX": 0.542,
+  "anchorY": 0.427,
+  "headWidth": 0.777
+ },
+ "flowers/daisy": {
+  "path": "assets/flowers/daisy.webp",
+  "width": 231,
+  "height": 131,
+  "anchorX": 0.541,
+  "anchorY": 0.422,
+  "headWidth": 0.827
+ },
+ "flowers/hydrangea-pink": {
+  "path": "assets/flowers/hydrangea-pink.webp",
+  "width": 131,
+  "height": 134,
+  "anchorX": 0.497,
+  "anchorY": 0.445,
+  "headWidth": 0.802
+ },
+ "flowers/hydrangea-purple": {
+  "path": "assets/flowers/hydrangea-purple.webp",
+  "width": 139,
+  "height": 134,
+  "anchorX": 0.512,
+  "anchorY": 0.456,
+  "headWidth": 0.813
+ },
+ "flowers/lavender": {
+  "path": "assets/flowers/lavender.webp",
+  "width": 199,
+  "height": 135,
+  "anchorX": 0.563,
+  "anchorY": 0.444,
+  "headWidth": 0.859
+ },
+ "flowers/lily-pink": {
+  "path": "assets/flowers/lily-pink.webp",
+  "width": 168,
+  "height": 148,
+  "anchorX": 0.488,
+  "anchorY": 0.497,
+  "headWidth": 0.75
+ },
+ "flowers/lily-white": {
+  "path": "assets/flowers/lily-white.webp",
+  "width": 153,
+  "height": 130,
+  "anchorX": 0.537,
+  "anchorY": 0.454,
+  "headWidth": 0.817
+ },
+ "flowers/orchid-pink": {
+  "path": "assets/flowers/orchid-pink.webp",
+  "width": 130,
+  "height": 135,
+  "anchorX": 0.468,
+  "anchorY": 0.397,
+  "headWidth": 0.838
+ },
+ "flowers/orchid-white": {
+  "path": "assets/flowers/orchid-white.webp",
+  "width": 147,
+  "height": 135,
+  "anchorX": 0.524,
+  "anchorY": 0.487,
+  "headWidth": 0.81
+ },
+ "flowers/peony-pink": {
+  "path": "assets/flowers/peony-pink.webp",
+  "width": 150,
+  "height": 132,
+  "anchorX": 0.512,
+  "anchorY": 0.479,
+  "headWidth": 0.813
+ },
+ "flowers/peony-white": {
+  "path": "assets/flowers/peony-white.webp",
+  "width": 140,
+  "height": 133,
+  "anchorX": 0.516,
+  "anchorY": 0.456,
+  "headWidth": 0.807
+ },
+ "flowers/rose-hot-pink": {
+  "path": "assets/flowers/rose-hot-pink.webp",
+  "width": 145,
+  "height": 134,
+  "anchorX": 0.532,
+  "anchorY": 0.445,
+  "headWidth": 0.745
+ },
+ "flowers/rose-pink": {
+  "path": "assets/flowers/rose-pink.webp",
+  "width": 154,
+  "height": 134,
+  "anchorX": 0.569,
+  "anchorY": 0.44,
+  "headWidth": 0.662
+ },
+ "flowers/rose-red": {
+  "path": "assets/flowers/rose-red.webp",
+  "width": 142,
+  "height": 141,
+  "anchorX": 0.534,
+  "anchorY": 0.417,
+  "headWidth": 0.761
+ },
+ "flowers/rose-white": {
+  "path": "assets/flowers/rose-white.webp",
+  "width": 129,
+  "height": 141,
+  "anchorX": 0.485,
+  "anchorY": 0.387,
+  "headWidth": 0.744
+ },
+ "flowers/tulip-cream": {
+  "path": "assets/flowers/tulip-cream.webp",
+  "width": 86,
+  "height": 122,
+  "anchorX": 0.474,
+  "anchorY": 0.369,
+  "headWidth": 0.826
+ },
+ "flowers/tulip-pink": {
+  "path": "assets/flowers/tulip-pink.webp",
+  "width": 150,
+  "height": 131,
+  "anchorX": 0.513,
+  "anchorY": 0.382,
+  "headWidth": 0.82
+ },
+ "foliage/eucalyptus": {
+  "path": "assets/foliage/eucalyptus.webp",
+  "width": 111,
+  "height": 132
+ },
+ "foliage/greenery": {
+  "path": "assets/foliage/greenery.webp",
+  "width": 137,
+  "height": 132
+ },
+ "wrapping/black": {
+  "path": "assets/wrapping/black.webp",
+  "width": 93,
+  "height": 142
+ },
+ "wrapping/cream": {
+  "path": "assets/wrapping/cream.webp",
+  "width": 103,
+  "height": 132
+ },
+ "wrapping/kraft": {
+  "path": "assets/wrapping/kraft.webp",
+  "width": 114,
+  "height": 134
+ },
+ "wrapping/lavender": {
+  "path": "assets/wrapping/lavender.webp",
+  "width": 114,
+  "height": 145
+ },
+ "wrapping/pink-transparent": {
+  "path": "assets/wrapping/pink-transparent.webp",
+  "width": 114,
+  "height": 144
+ },
+ "wrapping/pink": {
+  "path": "assets/wrapping/pink.webp",
+  "width": 112,
+  "height": 130
+ },
+ "wrapping/transparent": {
+  "path": "assets/wrapping/transparent.webp",
+  "width": 103,
+  "height": 140
+ },
+ "wrapping/white": {
+  "path": "assets/wrapping/white.webp",
+  "width": 102,
+  "height": 130
+ },
+ "ribbons/double-pink": {
+  "path": "assets/ribbons/double-pink.webp",
+  "width": 113,
+  "height": 135
+ },
+ "ribbons/gold": {
+  "path": "assets/ribbons/gold.webp",
+  "width": 118,
+  "height": 130
+ },
+ "ribbons/lace": {
+  "path": "assets/ribbons/lace.webp",
+  "width": 115,
+  "height": 128
+ },
+ "ribbons/pink": {
+  "path": "assets/ribbons/pink.webp",
+  "width": 116,
+  "height": 128
+ },
+ "ribbons/red": {
+  "path": "assets/ribbons/red.webp",
+  "width": 107,
+  "height": 122
+ },
+ "ribbons/white": {
+  "path": "assets/ribbons/white.webp",
+  "width": 111,
+  "height": 127
+ },
+ "decorations/butterfly-gold": {
+  "path": "assets/decorations/butterfly-gold.webp",
+  "width": 79,
+  "height": 77
+ },
+ "decorations/butterfly-pink": {
+  "path": "assets/decorations/butterfly-pink.webp",
+  "width": 70,
+  "height": 67
+ },
+ "decorations/card": {
+  "path": "assets/decorations/card.webp",
+  "width": 140,
+  "height": 115
+ },
+ "decorations/envelope": {
+  "path": "assets/decorations/envelope.webp",
+  "width": 144,
+  "height": 147
+ },
+ "decorations/gem": {
+  "path": "assets/decorations/gem.webp",
+  "width": 66,
+  "height": 64
+ },
+ "decorations/heart-gold": {
+  "path": "assets/decorations/heart-gold.webp",
+  "width": 61,
+  "height": 69
+ },
+ "decorations/pearls": {
+  "path": "assets/decorations/pearls.webp",
+  "width": 96,
+  "height": 64
+ },
+ "decorations/tags": {
+  "path": "assets/decorations/tags.webp",
+  "width": 92,
+  "height": 77
+ },
+ "bouquets/cream": {
+  "path": "assets/bouquets/cream.webp",
+  "width": 211,
+  "height": 316
+ },
+ "bouquets/pink": {
+  "path": "assets/bouquets/pink.webp",
+  "width": 264,
+  "height": 300
+ },
+ "bouquets/red": {
+  "path": "assets/bouquets/red.webp",
+  "width": 234,
+  "height": 302
+ },
+ "particles/petals-1": {
+  "path": "assets/particles/petals-1.webp",
+  "width": 81,
+  "height": 74
+ },
+ "particles/petals-2": {
+  "path": "assets/particles/petals-2.webp",
+  "width": 71,
+  "height": 61
+ },
+ "particles/petals-3": {
+  "path": "assets/particles/petals-3.webp",
+  "width": 63,
+  "height": 61
+ },
+ "particles/petals-4": {
+  "path": "assets/particles/petals-4.webp",
+  "width": 68,
+  "height": 40
+ },
+ "particles/petals-5": {
+  "path": "assets/particles/petals-5.webp",
+  "width": 47,
+  "height": 44
+ },
+ "particles/petals-6": {
+  "path": "assets/particles/petals-6.webp",
+  "width": 45,
+  "height": 38
+ },
+ "particles/petals-7": {
+  "path": "assets/particles/petals-7.webp",
+  "width": 36,
+  "height": 25
+ },
+ "particles/petals-8": {
+  "path": "assets/particles/petals-8.webp",
+  "width": 24,
+  "height": 29
+ },
+ "particles/petals-9": {
+  "path": "assets/particles/petals-9.webp",
+  "width": 25,
+  "height": 24
+ },
+ "particles/petals-10": {
+  "path": "assets/particles/petals-10.webp",
+  "width": 7,
+  "height": 36
+ },
+ "particles/petals-11": {
+  "path": "assets/particles/petals-11.webp",
+  "width": 16,
+  "height": 17
+ },
+ "particles/hearts-1": {
+  "path": "assets/particles/hearts-1.webp",
+  "width": 81,
+  "height": 76
+ },
+ "particles/hearts-2": {
+  "path": "assets/particles/hearts-2.webp",
+  "width": 50,
+  "height": 49
+ },
+ "particles/hearts-3": {
+  "path": "assets/particles/hearts-3.webp",
+  "width": 39,
+  "height": 42
+ },
+ "particles/hearts-4": {
+  "path": "assets/particles/hearts-4.webp",
+  "width": 36,
+  "height": 34
+ },
+ "particles/hearts-5": {
+  "path": "assets/particles/hearts-5.webp",
+  "width": 17,
+  "height": 40
+ },
+ "particles/hearts-6": {
+  "path": "assets/particles/hearts-6.webp",
+  "width": 10,
+  "height": 17
+ },
+ "particles/sparkles-1": {
+  "path": "assets/particles/sparkles-1.webp",
+  "width": 112,
+  "height": 106
+ },
+ "particles/sparkles-2": {
+  "path": "assets/particles/sparkles-2.webp",
+  "width": 48,
+  "height": 39
+ },
+ "particles/sparkles-3": {
+  "path": "assets/particles/sparkles-3.webp",
+  "width": 45,
+  "height": 41
+ },
+ "particles/sparkles-4": {
+  "path": "assets/particles/sparkles-4.webp",
+  "width": 27,
+  "height": 27
+ },
+ "particles/sparkles-5": {
+  "path": "assets/particles/sparkles-5.webp",
+  "width": 17,
+  "height": 20
+ },
+ "particles/sparkles-6": {
+  "path": "assets/particles/sparkles-6.webp",
+  "width": 20,
+  "height": 19
+ },
+ "particles/sparkles-7": {
+  "path": "assets/particles/sparkles-7.webp",
+  "width": 12,
+  "height": 14
+ },
+ "particles/sparkles-8": {
+  "path": "assets/particles/sparkles-8.webp",
+  "width": 8,
+  "height": 17
+ },
+ "backgrounds/bokeh": {
+  "path": "assets/backgrounds/bokeh.webp",
+  "width": 130,
+  "height": 225
+ },
+ "backgrounds/garden": {
+  "path": "assets/backgrounds/garden.webp",
+  "width": 148,
+  "height": 225
+ },
+ "backgrounds/sky": {
+  "path": "assets/backgrounds/sky.webp",
+  "width": 127,
+  "height": 225
+ },
+ "backgrounds/window": {
+  "path": "assets/backgrounds/window.webp",
+  "width": 137,
+  "height": 225
+ }
+}
