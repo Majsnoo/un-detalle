@@ -142,7 +142,7 @@ export const DECOS: Deco[] = [
 ];
 
 export function asset(key: AssetKey) {
-  return RAW_ASSETS[key] as { path: string; width: number; height: number; anchorX?: number; anchorY?: number; headWidth?: number };
+  return RAW_ASSETS[key] as { path: string; width: number; height: number; anchorX?: number; anchorY?: number; headWidth?: number; pad?: number };
 }
 
 export function variantOf(species: SpeciesId, color: ColorId): Variant | undefined {

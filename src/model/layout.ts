@@ -22,6 +22,8 @@ export interface Placed {
   decoId?: DecoId;
   /** Flor del centro: guarda el mensaje secreto */
   special?: boolean;
+  /** Pieza vectorial: se dibuja como SVG en la página (la exportación lo convierte en imagen) */
+  svg?: string;
 }
 
 export interface Layout {
@@ -76,7 +78,8 @@ export function computeLayout(comp: Composition): Layout {
     const ay = a.anchorY ?? 0.45;
     // Las flores de la mitad baja no se salen por los lados del cono de papel
     // (se mide con la imagen entera: los pétalos de los lirios caen hacia fuera)
-    const halfW = (Math.max(ax, 1 - ax) * sp.head * fill * depth) / headFrac;
+    const padFrac = (a.pad ?? 0) / a.width; // margen horneado (brillo y sombra)
+    const halfW = ((Math.max(ax, 1 - ax) - padFrac) * sp.head * fill * depth) / headFrac;
     const reach = py > dome.cy - dome.ry * 0.3 ? Math.max(0, dome.rx * 1.06 - halfW * 1.05) : Infinity;
     const px = dome.cx + clamp(Math.cos(th) * r * dome.rx, -reach, reach);
     const cx = px + f.dx;
@@ -136,8 +139,8 @@ export function computeLayout(comp: Composition): Layout {
   // Envoltorio digital (vector): una capa detrás de las flores y otra delante
   const wrapId = WRAPS.some((x) => x.id === comp.wrap) ? comp.wrap : WRAPS[0].id;
   const full = { x: 0, y: 0, w: CANVAS.w, h: CANVAS.h, rot: 0, originX: 0.5, originY: 1, asset: 'wrapping/pink' as AssetKey };
-  items.push({ ...full, key: 'wrap-back', kind: 'wrap-back', src: svgUri(wrapBackSvg(wrapId, dome)), z: 100 });
-  items.push({ ...full, key: 'wrap-front', kind: 'wrap-front', src: svgUri(wrapFrontSvg(wrapId, dome)), z: 2000 });
+  items.push({ ...full, key: 'wrap-back', kind: 'wrap-back', src: '', svg: wrapBackSvg(wrapId, dome), z: 100 });
+  items.push({ ...full, key: 'wrap-front', kind: 'wrap-front', src: '', svg: wrapFrontSvg(wrapId, dome), z: 2000 });
   const neckY = NECK_Y;
 
   // Lazo en el cuello del cono

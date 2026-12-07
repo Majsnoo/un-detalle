@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { memo, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { content } from '../config/content';
 import { asset, COLORS, DECOS, RIBBONS, SPECIES, SPECIES_BY_ID, WRAPS, type ColorId, type SpeciesId } from '../data/catalog';
 import { MAX_FLOWERS, useBouquet } from '../model/store';
@@ -56,11 +56,12 @@ function ToolButton({ onClick, disabled, label, short, icon }: { onClick: () => 
   );
 }
 
-function SpeciesCard({ id }: { id: SpeciesId }) {
+/** Memorizada: al poner o quitar flores solo se redibuja la tarjeta que cambia */
+const SpeciesCard = memo(function SpeciesCard({ id }: { id: SpeciesId }) {
   const sp = SPECIES_BY_ID.get(id)!;
   const [color, setColor] = useState<ColorId>(sp.variants[0].color);
   const count = useBouquet((s) => s.comp.flowers.filter((f) => f.species === id).length);
-  const total = useBouquet((s) => s.comp.flowers.length);
+  const atMax = useBouquet((s) => s.comp.flowers.length >= MAX_FLOWERS);
   const addFlower = useBouquet((s) => s.addFlower);
   const removeLastOf = useBouquet((s) => s.removeLastOf);
   const v = sp.variants.find((x) => x.color === color) ?? sp.variants[0];
@@ -68,9 +69,7 @@ function SpeciesCard({ id }: { id: SpeciesId }) {
   return (
     <div className="species">
       <div className="species__thumb">
-        <AnimatePresence mode="wait">
-          <motion.img key={v.asset} src={asset(v.asset).path} alt="" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} />
-        </AnimatePresence>
+        <img key={v.asset} className="species__img" src={asset(v.asset).path} alt="" />
       </div>
       <div className="species__info">
         <span className="species__name">{sp.name}</span>
@@ -95,13 +94,13 @@ function SpeciesCard({ id }: { id: SpeciesId }) {
           <I d={Icon.minus} />
         </button>
         <span aria-live="polite">{count}</span>
-        <button onClick={() => addFlower(id, v.color)} disabled={total >= MAX_FLOWERS} aria-label={`Añadir ${sp.name} ${COLORS[v.color].label}`}>
+        <button onClick={() => addFlower(id, v.color)} disabled={atMax} aria-label={`Añadir ${sp.name} ${COLORS[v.color].label}`}>
           <I d={Icon.plus} />
         </button>
       </div>
     </div>
   );
-}
+});
 
 function Inspector() {
   const selected = useBouquet((s) => s.selected);
@@ -250,7 +249,8 @@ export function Configurator({ onClose, onExport, onAdded }: Props) {
         {TABS.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} className={`tab${tab === t.id ? ' tab--on' : ''}`} onClick={() => setTab(t.id)}>
             {t.label}
-            {tab === t.id && <motion.span layoutId="tab-line" className="tab__line" />}
+            {/* subrayado con CSS: con layoutId, Framer medía toda la página en cada cambio */}
+            <span className="tab__line" aria-hidden="true" />
           </button>
         ))}
       </nav>

@@ -1,4 +1,5 @@
 import { computeLayout } from '../model/layout';
+import { svgUri } from './wrapArt';
 import { CANVAS, type Composition } from '../model/types';
 
 const loadImage = (src: string) =>
@@ -33,25 +34,19 @@ export async function renderBouquetPng(comp: Composition, scale = 1, background 
   }
 
   const imgs = new Map<string, HTMLImageElement>();
-  await Promise.all([...new Set(items.map((i) => i.src))].map(async (s) => imgs.set(s, await loadImage(s))));
+  const srcOf = (i: (typeof items)[number]) => (i.svg ? svgUri(i.svg) : i.src);
+  await Promise.all([...new Set(items.map(srcOf))].map(async (s) => imgs.set(s, await loadImage(s))));
 
   for (const p of items) {
-    const img = imgs.get(p.src)!;
+    const img = imgs.get(srcOf(p))!;
     ctx.save();
     const ox = p.x + p.w * p.originX;
     const oy = p.y + p.h * p.originY;
     ctx.translate(ox, oy);
     ctx.rotate((p.rot * Math.PI) / 180);
     ctx.translate(-p.w * p.originX, -p.h * p.originY);
-    if (p.kind === 'flower') {
-      // Contorno blanco tipo sticker + sombra suave, como en pantalla
-      ctx.shadowColor = '#ffffff';
-      ctx.shadowBlur = 5;
-      for (const [dx, dy] of [[-2, 0], [2, 0], [0, -2], [0, 2]]) ctx.drawImage(img, dx, dy, p.w, p.h);
-      ctx.shadowColor = 'rgba(110, 40, 60, 0.25)';
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 6;
-    } else if (p.kind === 'wrap-front') {
+    // Las flores ya traen horneados el contorno blanco, el brillo y la sombra
+    if (p.kind === 'wrap-front') {
       ctx.shadowColor = 'rgba(110, 40, 60, 0.2)';
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = -6;

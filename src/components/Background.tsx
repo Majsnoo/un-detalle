@@ -24,16 +24,14 @@ export function useParallax(p: { x: MotionValue<number>; y: MotionValue<number> 
 }
 
 /*
- * Fondo: la foto del jardín (148 × 225 px) se usa a propósito muy desenfocada,
- * como profundidad de campo; el bokeh real va encima con fusión de pantalla.
+ * Fondo: la foto del jardín con el bokeh, ya desenfocados y combinados en una
+ * sola imagen (tools/bake_effects.py), como profundidad de campo.
  */
 export const Background = memo(function Background({ pointer, dim }: { pointer: ReturnType<typeof usePointer>; dim: number }) {
   const far = useParallax(pointer, -14);
-  const mid = useParallax(pointer, -26);
   return (
     <div className="bg" aria-hidden="true">
       <motion.div className="bg__photo" style={far} />
-      <motion.div className="bg__bokeh" style={mid} />
       <div className="bg__light" />
       <div className="bg__veil" />
       <motion.div className="bg__dim" initial={{ opacity: 0.35 }} animate={{ opacity: dim }} transition={{ duration: 1.6, ease: 'easeInOut' }} />

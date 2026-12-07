@@ -1,4 +1,5 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { AnimatedImg, tf } from './AnimatedImg';
 import { forwardRef, useCallback, useImperativeHandle, useState } from 'react';
 import { HEART_SPRITES, PETAL_SPRITES, SPARKLE_SPRITES, nid, pick, rand } from '../lib/perf';
 
@@ -15,6 +16,30 @@ export interface EffectsHandle {
 
 type P = { id: number; src: string; x: number; y: number; size: number; dx: number; dy: number; rot: number; dur: number; delay: number; kind: 'rise' | 'spark' | 'fall' };
 type Fly = { id: number; fromLeft: boolean; top: number; src: string };
+
+/** Fotogramas concretos de cada partícula (los mismos recorridos que antes) */
+function particleFrames(p: P): Keyframe[] {
+  const { dx, dy, rot } = p;
+  if (p.kind === 'fall')
+    return [
+      { offset: 0, transform: tf(0, 0, 0, 0.4), opacity: 0 },
+      { offset: 0.1, transform: tf(dx * 0.1, dy * 0.1, rot * 0.1, 0.9), opacity: 1 },
+      { offset: 0.5, transform: tf(dx * 0.5, dy * 0.5, rot * 0.5, 1), opacity: 1 },
+      { offset: 1, transform: tf(dx, dy, rot, 1), opacity: 0.8 },
+    ];
+  if (p.kind === 'spark')
+    return [
+      { offset: 0, transform: tf(0, 0, 0, 0.4), opacity: 0 },
+      { offset: 0.5, transform: tf(dx * 0.5, dy * 0.5, rot * 0.5, 1.2), opacity: 1 },
+      { offset: 1, transform: tf(dx, dy, rot, 0.2), opacity: 0 },
+    ];
+  return [
+    { offset: 0, transform: tf(0, 0, 0, 0.4), opacity: 0 },
+    { offset: 0.33, transform: tf(dx * 0.33, dy * 0.4, rot * 0.33, 0.85), opacity: 1 },
+    { offset: 0.66, transform: tf(dx * 0.66, dy * 0.75, rot * 0.66, 1), opacity: 1 },
+    { offset: 1, transform: tf(dx, dy, rot, 0.9), opacity: 0 },
+  ];
+}
 
 export const Effects = forwardRef<EffectsHandle, { lowPower: boolean }>(function Effects({ lowPower }, ref) {
   const [parts, setParts] = useState<P[]>([]);
@@ -75,27 +100,17 @@ export const Effects = forwardRef<EffectsHandle, { lowPower: boolean }>(function
 
   return (
     <div className="fx" aria-hidden="true">
-      <AnimatePresence>
-        {parts.map((p) => (
-          <motion.img
-            key={p.id}
-            src={p.src}
-            alt=""
-            className="fx__p"
-            style={{ left: p.x - p.size / 2, top: p.y - p.size / 2, width: p.size }}
-            initial={{ x: 0, y: 0, opacity: 0, scale: 0.4, rotate: 0 }}
-            animate={
-              p.kind === 'fall'
-                ? { x: [0, p.dx * 0.5, p.dx], y: p.dy, opacity: [0, 1, 1, 0.8], scale: 1, rotate: p.rot }
-                : p.kind === 'spark'
-                  ? { x: p.dx, y: p.dy, opacity: [0, 1, 0], scale: [0.4, 1.2, 0.2], rotate: p.rot }
-                  : { x: [0, p.dx * 0.5, p.dx], y: [0, p.dy * 0.6, p.dy], opacity: [0, 1, 1, 0], scale: [0.4, 1, 0.9], rotate: p.rot }
-            }
-            transition={{ duration: p.dur, delay: p.delay, ease: p.kind === 'fall' ? 'linear' : 'easeOut' }}
-            onAnimationComplete={() => drop(p.id)}
-          />
-        ))}
-      </AnimatePresence>
+      {parts.map((p) => (
+        <AnimatedImg
+          key={p.id}
+          src={p.src}
+          className="fx__p"
+          style={{ left: p.x - p.size / 2, top: p.y - p.size / 2, width: p.size }}
+          keyframes={particleFrames(p)}
+          options={{ duration: p.dur * 1000, delay: p.delay * 1000, easing: p.kind === 'fall' ? 'linear' : 'ease-out' }}
+          onDone={() => drop(p.id)}
+        />
+      ))}
 
       {flies.map((f) => (
         <motion.img

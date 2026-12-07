@@ -13,6 +13,7 @@ import { useBouquet } from './model/store';
 import { downloadBlob, renderBouquetPng } from './lib/exportPng';
 import { useCalm } from './lib/motion';
 import { isLowPower } from './lib/perf';
+import { preloadBouquet } from './lib/preload';
 
 type Stage = 'start' | 'title' | 'bloom' | 'ready';
 
@@ -49,6 +50,12 @@ export default function App() {
     t(3600, finishIntro);
   }, [finishIntro, reduce]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  // Mientras se ve la pantalla de inicio, deja listas las imágenes del ramo
+  useEffect(() => {
+    const t = window.setTimeout(() => preloadBouquet(useBouquet.getState().comp), 300);
+    return () => clearTimeout(t);
+  }, []);
 
   const revealed = stage === 'bloom' || stage === 'ready';
   const ready = stage === 'ready';
@@ -97,11 +104,10 @@ export default function App() {
       <AnimatePresence>{stage === 'start' && <StartScreen key="start" onStart={begin} />}</AnimatePresence>
 
       {stage !== 'start' && (
-      <motion.div className={`app${editing ? ' app--editing' : ''}`} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, ease: [0.2, 0.7, 0.3, 1] }}>
+      // sin fundido de toda la página (obligaba a redibujarla entera en cada cuadro): cada parte entra por su cuenta
+      <div className={`app${editing ? ' app--editing' : ''}`}>
         <header className="hero">
-          <motion.h1 className="hero__title" initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 1.6, ease: [0.2, 0.7, 0.3, 1] }}>
-            {content.title}
-          </motion.h1>
+          <h1 className="hero__title">{content.title}</h1>
         </header>
 
         <main className="scene">
@@ -134,7 +140,7 @@ export default function App() {
             </motion.nav>
           )}
         </AnimatePresence>
-      </motion.div>
+      </div>
       )}
 
       <AnimatePresence>

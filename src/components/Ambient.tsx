@@ -1,4 +1,4 @@
-import { memo, useState, type CSSProperties } from 'react';
+import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useCalm } from '../lib/motion';
 import { rand } from '../lib/perf';
 
@@ -32,48 +32,112 @@ function makeScene(lowPower: boolean) {
   }));
   const sparks = Array.from({ length: Math.round(22 * k) }, (_, i) => ({
     i,
-    style: {
-      left: `${rand(2, 98)}%`,
-      top: `${rand(2, 96)}%`,
-      width: `${rand(14, 30)}px`,
-      animationDuration: `${rand(3.2, 6.5)}s`,
-      animationDelay: `${-rand(0, 7)}s`,
-    } as Vars,
+    style: { left: `${rand(2, 98)}%`, top: `${rand(2, 96)}%`, width: `${rand(14, 30)}px` } as Vars,
+    dur: rand(3.2, 6.5),
+    delay: -rand(0, 7),
   }));
   const hearts = Array.from({ length: Math.round(8 * k) }, (_, i) => ({
     i,
-    style: {
-      left: `${rand(3, 95)}%`,
-      width: `${rand(14, 30)}px`,
-      animationDuration: `${rand(17, 28)}s`,
-      animationDelay: `${-rand(0, 28)}s`,
-      '--sway': `${rand(18, 46)}px`,
-      '--o': `${rand(0.35, 0.65)}`,
-    } as Vars,
+    style: { left: `${rand(3, 95)}%`, width: `${rand(14, 30)}px` } as Vars,
+    dur: rand(17, 28),
+    delay: -rand(0, 28),
+    sway: rand(18, 46),
+    o: rand(0.35, 0.65),
   }));
   // Lluvia de estrellas fugaces: todas caen en la misma dirección (como una
   // lluvia real con su radiante), cada una a su ritmo para que no se note el ciclo.
   const shoots = Array.from({ length: Math.round(12 * k) }, (_, i) => ({
     i,
-    style: {
-      top: `${rand(-12, 48)}%`,
-      left: `${rand(18, 112)}%`,
-      width: `${rand(170, 320)}px`,
-      rotate: `${rand(146, 158)}deg`,
-      animationDuration: `${rand(5.5, 11)}s`,
-      animationDelay: `${(i * 0.85 + rand(0, 1)).toFixed(2)}s`,
-      '--dist': `${rand(600, 1000)}px`,
-    } as Vars,
+    style: { top: `${rand(-12, 48)}%`, left: `${rand(18, 112)}%`, width: `${rand(170, 320)}px` } as Vars,
+    ang: rand(146, 158),
+    dur: rand(5.5, 11),
+    delay: i * 0.85 + rand(0, 1),
+    dist: rand(600, 1000),
   }));
   return { orbs, sparks, hearts, shoots };
+}
+
+type Scene = ReturnType<typeof makeScene>;
+
+/**
+ * Arranca las animaciones con la Web Animations API y valores concretos por
+ * elemento: así las mueve la tarjeta gráfica. (Con variables CSS dentro de los
+ * fotogramas, o con scale(0), Chrome las animaba en el hilo principal y la página
+ * recalculaba estilos decenas de veces por segundo.)
+ */
+function animateScene(root: HTMLElement, scene: Scene) {
+  const all: Animation[] = [];
+  const loop = { iterations: Infinity } as const;
+  const q = (sel: string) => [...root.querySelectorAll<HTMLElement>(sel)];
+  q('.ambient__spark').forEach((el, i) => {
+    const d = scene.sparks[i];
+    all.push(
+      el.animate(
+        [
+          { offset: 0, transform: 'scale(0.01) rotate(0deg)', opacity: 0 },
+          { offset: 0.45, transform: 'scale(1) rotate(45deg)', opacity: 0.95 },
+          { offset: 0.62, transform: 'scale(0.7) rotate(65deg)', opacity: 0.6 },
+          { offset: 1, transform: 'scale(0.01) rotate(90deg)', opacity: 0 },
+        ],
+        { ...loop, duration: d.dur * 1000, delay: d.delay * 1000, easing: 'ease-in-out' },
+      ),
+    );
+  });
+  const rise = window.innerHeight * 1.18 + 60;
+  q('.ambient__heart').forEach((el, i) => {
+    const d = scene.hearts[i];
+    all.push(
+      el.animate(
+        [
+          { offset: 0, transform: 'translate3d(0, 0, 0)', opacity: 0 },
+          { offset: 0.12, opacity: d.o },
+          { offset: 0.8, opacity: d.o },
+          { offset: 1, transform: `translate3d(0, ${-rise}px, 0)`, opacity: 0 },
+        ],
+        { ...loop, duration: d.dur * 1000, delay: d.delay * 1000, easing: 'linear' },
+      ),
+    );
+    const inner = el.firstElementChild as HTMLElement | null;
+    if (inner)
+      all.push(
+        inner.animate([{ transform: `translateX(${-d.sway}px) rotate(-12deg)` }, { transform: `translateX(${d.sway}px) rotate(12deg)` }], {
+          ...loop,
+          duration: 4600,
+          direction: 'alternate',
+          easing: 'ease-in-out',
+        }),
+      );
+  });
+  q('.ambient__shoot').forEach((el, i) => {
+    const d = scene.shoots[i];
+    const at = (x: number, sx: number) => `rotate(${d.ang}deg) translateX(${x}px) scaleX(${sx})`;
+    all.push(
+      el.animate(
+        [
+          { offset: 0, transform: at(0, 0.2), opacity: 0 },
+          { offset: 0.015, opacity: 1 },
+          { offset: 0.09, transform: at(d.dist * 0.75, 1), opacity: 1 },
+          { offset: 0.13, transform: at(d.dist, 0.6), opacity: 0 },
+          { offset: 1, transform: at(d.dist, 0.6), opacity: 0 },
+        ],
+        { ...loop, duration: d.dur * 1000, delay: d.delay * 1000, easing: 'linear', fill: 'both' },
+      ),
+    );
+  });
+  return () => all.forEach((a) => a.cancel());
 }
 
 export const Ambient = memo(function Ambient({ lowPower }: { lowPower: boolean }) {
   const reduce = useCalm();
   const [scene] = useState(() => makeScene(lowPower));
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (reduce || !ref.current || typeof ref.current.animate !== 'function') return;
+    return animateScene(ref.current, scene);
+  }, [reduce, scene]);
   if (reduce) return null;
   return (
-    <div className="ambient" aria-hidden="true">
+    <div className="ambient" aria-hidden="true" ref={ref}>
       {scene.orbs.map((o) => (
         <span key={`o${o.i}`} className="ambient__orb" style={o.style} />
       ))}

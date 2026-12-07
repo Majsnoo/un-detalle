@@ -99,24 +99,15 @@ img {
     var(--edge) 100%
   );
 }
-.bg__photo,
-.bg__bokeh {
+.bg__photo {
   position: absolute;
   inset: -60px;
   background-size: cover;
   background-position: center;
-}
-.bg__photo {
-  background-image: url('/assets/backgrounds/garden.webp');
-  filter: blur(26px) saturate(0.85) brightness(1.08);
+  /* jardín y bokeh ya desenfocados y combinados (tools/bake_effects.py) */
+  background-image: url('/assets/backgrounds/garden-bokeh.webp');
   transform: scale(1.1);
   opacity: 0.85;
-}
-.bg__bokeh {
-  background-image: url('/assets/backgrounds/bokeh.webp');
-  filter: blur(6px);
-  mix-blend-mode: screen;
-  opacity: 0.45;
 }
 .bg__light {
   position: absolute;
@@ -155,7 +146,6 @@ img {
 .drift__p {
   position: absolute;
   left: -40px;
-  filter: blur(0.3px) drop-shadow(0 4px 6px rgba(120, 50, 70, 0.18));
   animation: drift linear infinite;
   opacity: 0.85;
 }
@@ -185,7 +175,6 @@ img {
   border-radius: 50%;
   /* disco de bokeh: centro suave y un aro algo más brillante en el borde */
   background: radial-gradient(circle, rgba(var(--tint), 0.7) 0%, rgba(var(--tint), 0.42) 48%, rgba(var(--tint), 0.75) 63%, rgba(var(--tint), 0.18) 68%, rgba(var(--tint), 0) 71%);
-  mix-blend-mode: screen;
   opacity: 0;
   animation: orb ease-in-out infinite alternate;
   will-change: transform, opacity;
@@ -209,30 +198,13 @@ img {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='20' cy='20' r='13' fill='url(%23h)'/%3E%3Cpath d='M20 2C21 14 26 19 38 20C26 21 21 26 20 38C19 26 14 21 2 20C14 19 19 14 20 2Z' fill='%23fff'/%3E%3C/svg%3E")
     center / contain no-repeat;
   opacity: 0;
-  animation: twinkle ease-in-out infinite;
   will-change: transform, opacity;
-}
-@keyframes twinkle {
-  0%,
-  100% {
-    transform: scale(0) rotate(0deg);
-    opacity: 0;
-  }
-  45% {
-    transform: scale(1) rotate(45deg);
-    opacity: 0.95;
-  }
-  62% {
-    transform: scale(0.7) rotate(65deg);
-    opacity: 0.6;
-  }
 }
 .ambient__heart {
   position: absolute;
   top: 104%;
   aspect-ratio: 32 / 30;
   opacity: 0;
-  animation: rise linear infinite;
   will-change: transform, opacity;
 }
 .ambient__heart-in {
@@ -241,29 +213,7 @@ img {
   height: 100%;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cdefs%3E%3ClinearGradient id='p' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd6e0'/%3E%3Cstop offset='1' stop-color='%23ef86a5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 29C6 21 1 15 1 9C1 4 5 1 9 1C12 1 14.5 3 16 5.5C17.5 3 20 1 23 1C27 1 31 4 31 9C31 15 26 21 16 29Z' fill='url(%23p)'/%3E%3Cellipse cx='9.5' cy='8' rx='3.6' ry='2.2' fill='%23fff' opacity='.6' transform='rotate(-30 9.5 8)'/%3E%3C/svg%3E")
     center / contain no-repeat;
-  animation: heart-sway 4.6s ease-in-out infinite alternate;
-}
-@keyframes rise {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  12%,
-  80% {
-    opacity: var(--o);
-  }
-  100% {
-    transform: translate3d(0, -118vh, 0);
-    opacity: 0;
-  }
-}
-@keyframes heart-sway {
-  from {
-    transform: translateX(calc(var(--sway) * -1)) rotate(-12deg);
-  }
-  to {
-    transform: translateX(var(--sway)) rotate(12deg);
-  }
+  will-change: transform;
 }
 
 /* Estrellas fugaces: estela que se estira detrás de una cabeza brillante.
@@ -274,10 +224,8 @@ img {
   border-radius: 2px;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 232, 242, 0.6) 55%, #fff);
   transform-origin: 100% 50%;
-  /* halo blanco + rosa: se ve tanto en el fondo oscuro del inicio como en el claro del ramo */
-  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 5px rgba(206, 88, 134, 0.6));
+  box-shadow: 0 0 4px 1px rgba(255, 255, 255, 0.55), 0 0 9px 2px rgba(206, 88, 134, 0.35);
   opacity: 0;
-  animation: shoot linear infinite both;
   will-change: transform, opacity;
 }
 .ambient__shoot::after {
@@ -291,27 +239,6 @@ img {
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 8px 3px rgba(255, 248, 235, 0.95), 0 0 16px 6px rgba(232, 118, 160, 0.55);
-}
-@keyframes shoot {
-  0% {
-    transform: translateX(0) scaleX(0.2);
-    opacity: 0;
-  }
-  1.5% {
-    opacity: 1;
-  }
-  9% {
-    transform: translateX(calc(var(--dist) * 0.75)) scaleX(1);
-    opacity: 1;
-  }
-  13% {
-    transform: translateX(var(--dist)) scaleX(0.6);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(var(--dist)) scaleX(0.6);
-    opacity: 0;
-  }
 }
 
 /* Halo de luz detrás del ramo: rayos que giran despacio y un brillo que respira */
@@ -328,16 +255,27 @@ img {
   border-radius: 50%;
   overflow: hidden;
   transition: opacity 0.7s var(--ease);
+  animation: halo-in 1.6s ease-out both;
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes halo-in {
+  from {
+    opacity: 0;
+  }
 }
 .halo__rays {
+  /* rayos horneados en una imagen (antes conic-gradient + máscara en vivo) */
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  background: repeating-conic-gradient(from 0deg, rgba(255, 252, 244, 0) 0deg 8deg, rgba(255, 250, 240, 0.48) 11.5deg, rgba(255, 252, 244, 0) 15deg 22.5deg);
-  -webkit-mask: radial-gradient(circle, #000 16%, rgba(0, 0, 0, 0.55) 36%, transparent 66%);
-  mask: radial-gradient(circle, #000 16%, rgba(0, 0, 0, 0.55) 36%, transparent 66%);
+  background: url('/assets/effects/halo-rays.webp') center / 100% 100% no-repeat;
   opacity: 0.9;
   animation: halo-spin 90s linear infinite;
+  will-change: transform;
 }
 .halo__glow {
   position: absolute;
@@ -393,6 +331,7 @@ img {
   letter-spacing: -0.01em;
   color: #fffaf6;
   text-shadow: 0 2px 24px rgba(90, 40, 55, 0.45), 0 1px 2px rgba(90, 40, 55, 0.3);
+  animation: rise-in 1.2s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 
 .scene {
@@ -435,12 +374,19 @@ img {
   bottom: 1.5%;
   height: 5%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(70, 30, 42, 0.38), rgba(70, 30, 42, 0));
-  filter: blur(6px);
+  background: radial-gradient(closest-side, rgba(70, 30, 42, 0.34), rgba(70, 30, 42, 0.12) 60%, rgba(70, 30, 42, 0));
 }
 .piece {
   position: absolute;
   pointer-events: none;
+}
+/* antes de la intro el ramo está oculto (aparece escalonado al revelarse) */
+.bouquet--hidden .piece,
+.bouquet--hidden .bouquet__shadow {
+  opacity: 0;
+}
+.bouquet__shadow {
+  transition: opacity 1.2s ease-out;
 }
 .piece--flower,
 .bouquet--editing .piece--deco {
@@ -451,17 +397,6 @@ img {
   height: 100%;
   transform-origin: inherit;
 }
-.sway {
-  animation: sway var(--sway-dur, 6s) ease-in-out var(--sway-delay, 0s) infinite alternate;
-}
-@keyframes sway {
-  from {
-    transform: rotate(calc(var(--sway-amp) * -1));
-  }
-  to {
-    transform: rotate(var(--sway-amp));
-  }
-}
 .piece__img {
   display: block;
   width: 100%;
@@ -469,25 +404,25 @@ img {
   user-select: none;
   -webkit-user-select: none;
 }
-.piece--flower .piece__img {
-  /* estilo digital: contorno blanco tipo sticker + brillo suave */
-  filter: drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 10px rgba(255, 235, 242, 0.75)) drop-shadow(0 6px 8px rgba(90, 35, 52, 0.22));
+/* Flores: el contorno blanco tipo sticker, el brillo y la sombra vienen horneados
+   en la imagen (tools/bake_sticker.py); sin filtros en vivo, que en el teléfono
+   se recalculaban en cada cuadro y llegaban a agotar la memoria */
+.piece__svg,
+.piece__svg > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-.piece--foliage .piece__img {
-  filter: drop-shadow(0 4px 6px rgba(50, 60, 40, 0.2)) saturate(0.92);
-}
-.piece--wrap-front .piece__img {
-  filter: drop-shadow(0 -6px 10px rgba(110, 45, 65, 0.18));
-}
-.piece--ribbon .piece__img,
 .piece--deco .piece__img {
   filter: drop-shadow(0 4px 6px rgba(90, 35, 52, 0.28));
 }
 .bouquet--lite .piece__img {
   filter: none !important;
 }
-.piece--flower:hover .piece__img {
-  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 16px rgba(255, 228, 238, 0.95)) drop-shadow(0 6px 8px rgba(90, 35, 52, 0.22)) brightness(1.04);
+@media (hover: hover) {
+  .piece--flower:hover .piece__img {
+    filter: brightness(1.06);
+  }
 }
 .bouquet--editing .piece--flower .piece__sway,
 .bouquet--editing .piece--deco .piece__sway {
@@ -504,7 +439,6 @@ img {
   width: 3.4%;
   pointer-events: none;
   z-index: 3000;
-  filter: drop-shadow(0 3px 4px rgba(120, 50, 70, 0.25));
 }
 .controls__hint {
   flex-basis: 100%;
@@ -533,6 +467,10 @@ img {
   animation: hint 4s ease-in-out infinite;
 }
 @keyframes hint {
+  0%,
+  100% {
+    opacity: 1;
+  }
   50% {
     opacity: 0.45;
   }
@@ -544,10 +482,22 @@ img {
   position: relative;
   display: block;
   width: 100%;
+  will-change: transform;
   padding: 0;
   border: 0;
   background: none;
-  filter: drop-shadow(0 14px 18px rgba(80, 30, 45, 0.35));
+}
+.envelope::before {
+  /* sombra suave y fija bajo el sobre */
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -6%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(80, 30, 45, 0.32), rgba(80, 30, 45, 0));
+  pointer-events: none;
 }
 .envelope img {
   display: block;
@@ -571,10 +521,7 @@ img {
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(50, 24, 32, 0.42);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  perspective: 1400px;
+  background: rgba(50, 24, 32, 0.58);
 }
 .letter {
   position: relative;
@@ -687,10 +634,8 @@ img {
 }
 .btn--ghost {
   border: 1px solid rgba(255, 250, 246, 0.7);
-  background: rgba(255, 250, 246, 0.16);
+  background: rgba(255, 250, 246, 0.2);
   color: #fffaf6;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   text-shadow: 0 1px 6px rgba(80, 35, 50, 0.5);
 }
 .btn--ghost:hover {
@@ -701,10 +646,8 @@ img {
   position: fixed;
   z-index: 60;
   border: 1px solid rgba(255, 250, 246, 0.6);
-  background: rgba(255, 250, 246, 0.14);
+  background: rgba(255, 250, 246, 0.2);
   color: #fffaf6;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 .skip {
   right: 16px;
@@ -727,7 +670,6 @@ img {
 .fx__p {
   position: absolute;
   will-change: transform, opacity;
-  filter: drop-shadow(0 3px 5px rgba(120, 45, 70, 0.25));
 }
 .fx__butterfly {
   position: absolute;
@@ -753,9 +695,8 @@ img {
   flex-direction: column;
   width: min(440px, 40vw);
   max-height: calc(100dvh - 190px);
-  background: var(--glass);
-  backdrop-filter: blur(22px) saturate(1.1);
-  -webkit-backdrop-filter: blur(22px) saturate(1.1);
+  /* casi opaco y sin desenfoque en vivo: detrás el ramo se mueve al poner flores */
+  background: rgba(255, 249, 246, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 20px;
   box-shadow: 0 30px 70px -30px rgba(70, 25, 40, 0.55);
@@ -856,6 +797,11 @@ img {
   bottom: -1px;
   height: 1.5px;
   background: var(--rose);
+  transform: scaleX(0);
+  transition: transform 0.3s var(--ease);
+}
+.tab--on .tab__line {
+  transform: scaleX(1);
 }
 .studio__body {
   flex: 1 1 auto;
@@ -975,6 +921,15 @@ input[type='range'] {
   height: 58px;
   display: grid;
   place-items: center;
+}
+.species__img {
+  animation: thumb-in 0.25s ease-out both;
+}
+@keyframes thumb-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
 }
 .species__thumb img {
   max-width: 100%;
@@ -1150,14 +1105,15 @@ input[type='range'] {
     grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   }
 }
-html.calm .sway,
 html.calm .bg__light,
 html.calm .drift__p,
 html.calm .bouquet__hint,
 html.calm .fx__butterfly,
 html.calm .controls__hint,
 html.calm .halo__rays,
-html.calm .halo__glow {
+html.calm .halo__glow,
+html.calm .start__bob--on,
+html.calm .envelope__bob {
     animation: none;
 }
 
@@ -1197,6 +1153,22 @@ html.calm .halo__glow {
   display: grid;
   place-items: center;
 }
+/* sombra exterior del botón de cristal (el botón recorta su propio contenido) */
+.start__bob {
+  border-radius: 999px;
+  box-shadow: 0 20px 50px -18px rgba(70, 20, 40, 0.55), 0 2px 6px rgba(70, 20, 40, 0.15);
+}
+/* Balanceos suaves con CSS (los mueve la tarjeta gráfica, no el código) */
+.start__bob--on,
+.envelope__bob {
+  animation: bob 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
 
 /* Botón de cristal líquido */
 .glass {
@@ -1211,9 +1183,11 @@ html.calm .halo__glow {
   color: #fff;
   cursor: pointer;
   overflow: hidden;
+  will-change: transform;
+  /* recorte redondo garantizado también en Safari para lo que se mueve dentro
+     (borde y destello); por eso la sombra exterior va en .start__bob */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
   box-shadow:
-    0 20px 50px -18px rgba(70, 20, 40, 0.55),
-    0 2px 6px rgba(70, 20, 40, 0.15),
     inset 0 1px 1px rgba(255, 255, 255, 0.9),
     inset 0 -1px 1px rgba(255, 255, 255, 0.35),
     inset 0 0 0 1px rgba(255, 255, 255, 0.35),
@@ -1221,15 +1195,17 @@ html.calm .halo__glow {
     inset 0 14px 24px -12px rgba(255, 255, 255, 0.45);
   -webkit-tap-highlight-color: transparent;
 }
-/* Fondo refractado: desenfoque + saturación de lo que hay detrás */
+/* Cuerpo del cristal: tinte rosado translúcido (sin backdrop-filter: con él, el
+   botón salía transparente hasta terminar de aparecer, en Safari el desenfoque
+   se veía como un rectángulo y además costaba rendimiento) */
 .glass__refract {
   position: absolute;
   inset: 0;
   z-index: -2;
   border-radius: inherit;
-  backdrop-filter: blur(14px) saturate(190%) brightness(1.12) contrast(1.05);
-  -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(1.12) contrast(1.05);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 220, 232, 0.12) 55%, rgba(255, 255, 255, 0.22));
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, rgba(255, 236, 243, 0.5), rgba(246, 176, 202, 0.42) 55%, rgba(255, 214, 229, 0.5));
 }
 /* Reflejo que sigue al puntero */
 .glass__glare {
@@ -1237,30 +1213,36 @@ html.calm .halo__glow {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  mix-blend-mode: soft-light;
-  opacity: 0.9;
+  opacity: 0.5;
 }
-/* Borde iridiscente con brillo que recorre el contorno */
+/* Borde iridiscente con brillo que recorre el contorno: un degradado cónico
+   que gira (transform, en la tarjeta gráfica) visto a través de un aro */
 .glass__rim {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   padding: 1.5px;
-  background: conic-gradient(from var(--rim-angle, 0deg), rgba(255, 255, 255, 0.95), rgba(255, 214, 228, 0.35), rgba(255, 245, 220, 0.9), rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.95));
+  overflow: hidden;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: rim 6s linear infinite;
   pointer-events: none;
 }
-@property --rim-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
+.glass__rim::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 115%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(rgba(255, 255, 255, 0.95), rgba(255, 214, 228, 0.35), rgba(255, 245, 220, 0.9), rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.95));
+  animation: spin 6s linear infinite;
+  will-change: transform;
 }
-@keyframes rim {
+@keyframes spin {
   to {
-    --rim-angle: 360deg;
+    transform: rotate(360deg);
   }
 }
 .glass::before {
@@ -1277,25 +1259,27 @@ html.calm .halo__glow {
   pointer-events: none;
 }
 .glass::after {
-  /* destello que cruza el botón cada cierto tiempo */
+  /* destello que cruza el botón cada cierto tiempo (transform, recortado a la
+     píldora por el botón) */
   content: '';
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 40%;
-  left: -60%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  transform: skewX(-18deg);
+  left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-120%) skewX(-18deg);
   animation: glint 4.5s ease-in-out 1.6s infinite;
+  will-change: transform;
   pointer-events: none;
 }
 @keyframes glint {
   0%,
   60% {
-    left: -60%;
+    transform: translateX(-120%) skewX(-18deg);
   }
   100% {
-    left: 130%;
+    transform: translateX(330%) skewX(-18deg);
   }
 }
 .glass__label {
@@ -1314,6 +1298,36 @@ html.calm .halo__glow {
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.85), rgba(255, 220, 232, 0.35) 50%, transparent 70%);
   pointer-events: none;
+  animation: ripple 1s ease-out both;
+  will-change: transform, opacity;
+}
+@keyframes ripple {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(14);
+    opacity: 0;
+  }
+}
+/* el botón se encoge, crece y se desvanece al pulsarlo */
+.glass--go {
+  animation: glass-go 0.65s ease-in-out both;
+}
+@keyframes glass-go {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
 }
 
 /* ============================ Ajustes para teléfono ============================ */
@@ -1328,7 +1342,7 @@ html.calm .halo__glow {
     font-size: 0.9rem;
   }
 }
-html.calm .glass__rim,
+html.calm .glass__rim::before,
 html.calm .glass::after {
     animation: none;
 }

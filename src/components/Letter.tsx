@@ -37,10 +37,10 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
         aria-label={envelopeLabel}
         whileHover={{ y: -6, rotate: -2 }}
         whileTap={{ scale: 0.96 }}
-        animate={!open ? { y: [0, -4, 0] } : { rotate: -6, y: -10 }}
-        transition={!open ? { duration: 3.5, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.3 }}
+        animate={open ? { rotate: -6, y: -10 } : { rotate: 0, y: 0 }}
+        transition={{ duration: 0.3 }}
       >
-        <img src="assets/decorations/envelope.webp" alt="" draggable={false} />
+        <img className={open ? undefined : 'envelope__bob'} src="assets/decorations/envelope.webp" alt="" draggable={false} />
         <motion.span className="envelope__glow" animate={open ? { opacity: [0, 1, 0], scale: [0.6, 1.6, 2] } : { opacity: 0 }} transition={{ duration: 0.6 }} />
       </motion.button>
 
