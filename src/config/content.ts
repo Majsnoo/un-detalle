@@ -28,7 +28,7 @@ export const content = {
     envelopeLabel: 'Abrir la carta',
     greeting: 'Para ti',
     paragraphs: [
-      'No necesitaba una ocasión especial para darte flores aunque estas son virtuales quería darte un detallito. Simplemente quería regalarte algo bonito y, con suerte, hacerte sonreír ya que tienes la sonrisa más linda de este mundo.',
+      'No necesitaba una ocasión especial para darte flores aunque estas son virtuales quería darte un detallito. Simplemente quería regalarte algo bonito y, con suerte, hacerte sonreír.',
       'Lo mejor de estas flores es que nunca se marchitarán, y puedes hacerlas tan bonitas como quieras.',
       'Espero que te guste este pequeñito detalle. ♡',
     ],
