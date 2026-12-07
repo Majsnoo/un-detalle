@@ -4,8 +4,8 @@ import { rand } from '../lib/perf';
 
 /*
  * Animaciones de fondo, siempre detrás del contenido y sin capturar toques:
- * luces desenfocadas que flotan, destellos que titilan, corazones que suben
- * y una lluvia de estrellas fugaces.
+ * luces desenfocadas que flotan, destellos que titilan y una lluvia de
+ * estrellas fugaces.
  * Solo se animan transform y opacity (baratos para la GPU). En equipos
  * modestos hay menos piezas (ver useCalm para «reducir movimiento»).
  */
@@ -30,31 +30,23 @@ function makeScene(lowPower: boolean) {
       '--o': `${rand(0.5, 0.9)}`,
     } as Vars,
   }));
-  const sparks = Array.from({ length: Math.round(22 * k) }, (_, i) => ({
+  const sparks = Array.from({ length: Math.round(30 * k) }, (_, i) => ({
     i,
     style: { left: `${rand(2, 98)}%`, top: `${rand(2, 96)}%`, width: `${rand(14, 30)}px` } as Vars,
     dur: rand(3.2, 6.5),
     delay: -rand(0, 7),
   }));
-  const hearts = Array.from({ length: Math.round(8 * k) }, (_, i) => ({
-    i,
-    style: { left: `${rand(3, 95)}%`, width: `${rand(14, 30)}px` } as Vars,
-    dur: rand(17, 28),
-    delay: -rand(0, 28),
-    sway: rand(18, 46),
-    o: rand(0.35, 0.65),
-  }));
   // Lluvia de estrellas fugaces: todas caen en la misma dirección (como una
   // lluvia real con su radiante), cada una a su ritmo para que no se note el ciclo.
-  const shoots = Array.from({ length: Math.round(12 * k) }, (_, i) => ({
+  const shoots = Array.from({ length: Math.round(16 * k) }, (_, i) => ({
     i,
     style: { top: `${rand(-12, 48)}%`, left: `${rand(18, 112)}%`, width: `${rand(170, 320)}px` } as Vars,
     ang: rand(146, 158),
     dur: rand(5.5, 11),
-    delay: i * 0.85 + rand(0, 1),
+    delay: i * 0.7 + rand(0, 1),
     dist: rand(600, 1000),
   }));
-  return { orbs, sparks, hearts, shoots };
+  return { orbs, sparks, shoots };
 }
 
 type Scene = ReturnType<typeof makeScene>;
@@ -82,31 +74,6 @@ function animateScene(root: HTMLElement, scene: Scene) {
         { ...loop, duration: d.dur * 1000, delay: d.delay * 1000, easing: 'ease-in-out' },
       ),
     );
-  });
-  const rise = window.innerHeight * 1.18 + 60;
-  q('.ambient__heart').forEach((el, i) => {
-    const d = scene.hearts[i];
-    all.push(
-      el.animate(
-        [
-          { offset: 0, transform: 'translate3d(0, 0, 0)', opacity: 0 },
-          { offset: 0.12, opacity: d.o },
-          { offset: 0.8, opacity: d.o },
-          { offset: 1, transform: `translate3d(0, ${-rise}px, 0)`, opacity: 0 },
-        ],
-        { ...loop, duration: d.dur * 1000, delay: d.delay * 1000, easing: 'linear' },
-      ),
-    );
-    const inner = el.firstElementChild as HTMLElement | null;
-    if (inner)
-      all.push(
-        inner.animate([{ transform: `translateX(${-d.sway}px) rotate(-12deg)` }, { transform: `translateX(${d.sway}px) rotate(12deg)` }], {
-          ...loop,
-          duration: 4600,
-          direction: 'alternate',
-          easing: 'ease-in-out',
-        }),
-      );
   });
   q('.ambient__shoot').forEach((el, i) => {
     const d = scene.shoots[i];
@@ -143,11 +110,6 @@ export const Ambient = memo(function Ambient({ lowPower }: { lowPower: boolean }
       ))}
       {scene.sparks.map((s) => (
         <span key={`s${s.i}`} className="ambient__spark" style={s.style} />
-      ))}
-      {scene.hearts.map((h) => (
-        <span key={`h${h.i}`} className="ambient__heart" style={h.style}>
-          <span className="ambient__heart-in" />
-        </span>
       ))}
       {scene.shoots.map((s) => (
         <span key={`f${s.i}`} className="ambient__shoot" style={s.style} />
