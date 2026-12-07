@@ -20,6 +20,8 @@ interface Props {
   onClose: () => void;
   onExport: () => Promise<void>;
   onAdded: () => void;
+  /** «He terminado mi ramo ♡»: muestra la sorpresa final */
+  onFinish: () => void;
 }
 
 /* Iconos de trazo fino (UI, no elementos del ramo) */
@@ -160,7 +162,7 @@ function OptionGrid({ items, value, onPick }: { items: { id: string; name: strin
   );
 }
 
-export function Configurator({ onClose, onExport, onAdded }: Props) {
+export function Configurator({ onClose, onExport, onAdded, onFinish }: Props) {
   const [tab, setTab] = useState<Tab>('flores');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -286,6 +288,9 @@ export function Configurator({ onClose, onExport, onAdded }: Props) {
       </div>
 
       <footer className="studio__foot">
+        <button className="studio__finish" onClick={onFinish}>
+          {content.finale.button}
+        </button>
         <button className="btn btn--primary" onClick={onClose}>
           {content.buttons.done}
         </button>

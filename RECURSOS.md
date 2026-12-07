@@ -49,3 +49,20 @@ luz suave desde arriba a la izquierda y vista frontal ligeramente elevada. Se co
 | ribbons/ | pink, white, red, gold, lace, double, romantic | 1000 × 1000 | Falta el «lazo estilo romántico» |
 | decorations/ | envelope-closed, envelope-flap-open, wax-seal | 1000 × 1000 | Por separado, para animar las solapas y el sello |
 | backgrounds/ | garden, window | 2560 × 1440 (JPG/WebP) | Versión desenfocada o con profundidad de campo |
+
+
+## Paquete de mejoras (`ramo_mejoras.zip`, 2026-12-07)
+
+Se revisó cada archivo por separado. Solo se usaron los que suponen una mejora real; los originales están en `tools/sources/ramo_mejoras/` y `tools/bake_refinement.py` genera las versiones optimizadas.
+
+| Archivo del paquete | Uso en la página | Resultado |
+|---|---|---|
+| `textures/ivory.webp` (1024 px) | Papel de la carta | `textures/paper-ivory.webp` (768 px, grano realzado 1,8×, repetido en pequeño) |
+| `textures/blush.webp` | Exterior del sobre de la carta | `textures/paper-blush.webp` (512 px) |
+| `textures/cream.webp` | Interior del sobre; grano neutro del envoltorio (multiplicar) | `textures/paper-cream.webp`, `textures/paper-grain.webp` |
+| `lighting/warm_glow.png` | Resplandor cálido detrás del ramo | `effects/warm-glow.webp` (recortado, 512 px) |
+| `lighting/contact_shadow.png` | Sombra de contacto bajo el ramo | `effects/contact-shadow.webp` (recortado, 512 × 222) |
+| `lighting/soft_bokeh.png` | Partícula de bokeh pequeña del fondo | `effects/soft-bokeh.webp` (128 px) |
+| `*/reference_*.webp`, `reference_full.webp` | **No se usan como recursos**: son recortes de ~94 × 127 px de una lámina conceptual, con fondo incluido. Sirvieron solo como referencia de estilo (pliegues en abanico, ribete dorado, papel marfil con sello de cera, luz champán). | — |
+
+También se generaron pétalos desenfocados (`particles/petals-N-soft.webp`) para la capa cercana del fondo, y las flores se volvieron a hornear desde las fotos originales con un contorno más fino y cálido (`tools/bake_sticker.py`).

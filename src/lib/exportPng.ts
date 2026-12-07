@@ -1,6 +1,17 @@
 import { computeLayout } from '../model/layout';
-import { svgUri } from './wrapArt';
+import { GRAIN_HREF, svgUri } from './wrapArt';
 import { CANVAS, type Composition } from '../model/types';
+
+/** Archivo de la página como data URL (para incrustarlo en un SVG) */
+async function toDataUrl(url: string): Promise<string> {
+  const blob = await (await fetch(url)).blob();
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(String(fr.result));
+    fr.onerror = () => reject(fr.error);
+    fr.readAsDataURL(blob);
+  });
+}
 
 const loadImage = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
@@ -33,8 +44,11 @@ export async function renderBouquetPng(comp: Composition, scale = 1, background 
     ctx.fillRect(0, 0, CANVAS.w, CANVAS.h);
   }
 
+  // Un SVG convertido en imagen no carga archivos externos: se incrusta la textura
+  const grain = await toDataUrl(GRAIN_HREF).catch(() => '');
+  const inline = (svg: string) => (grain ? svg.split(`href="${GRAIN_HREF}"`).join(`href="${grain}"`) : svg);
   const imgs = new Map<string, HTMLImageElement>();
-  const srcOf = (i: (typeof items)[number]) => (i.svg ? svgUri(i.svg) : i.src);
+  const srcOf = (i: (typeof items)[number]) => (i.svg ? svgUri(inline(i.svg)) : i.src);
   await Promise.all([...new Set(items.map(srcOf))].map(async (s) => imgs.set(s, await loadImage(s))));
 
   for (const p of items) {
@@ -45,13 +59,16 @@ export async function renderBouquetPng(comp: Composition, scale = 1, background 
     ctx.translate(ox, oy);
     ctx.rotate((p.rot * Math.PI) / 180);
     ctx.translate(-p.w * p.originX, -p.h * p.originY);
-    // Las flores ya traen horneados el contorno blanco, el brillo y la sombra
+    // Las flores ya traen horneados el contorno, el brillo y las sombras; aquí solo
+    // se replica el ajuste de color por profundidad de la página (si el navegador lo soporta)
+    if (p.tone !== undefined) ctx.filter = `brightness(${(0.97 + 0.06 * p.tone).toFixed(3)}) saturate(${(1 + 0.06 * p.tone).toFixed(3)})`;
     if (p.kind === 'wrap-front') {
       ctx.shadowColor = 'rgba(110, 40, 60, 0.2)';
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = -6;
     }
     ctx.drawImage(img, 0, 0, p.w, p.h);
+    ctx.filter = 'none';
     ctx.restore();
   }
 

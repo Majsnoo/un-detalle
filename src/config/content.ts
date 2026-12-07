@@ -24,6 +24,15 @@ export const content = {
     petals: 'Lluvia de pétalos',
   },
 
+  /** Sorpresa final («He terminado mi ramo ♡» en la floristería) */
+  finale: {
+    button: 'He terminado mi ramo ♡',
+    title: 'Ahora sí, es tan único como tú.',
+    message: 'Espero que te haya gustado este pequeño detalle. Solo quería hacerte sonreír. ♡',
+    save: 'Guardar recuerdo',
+    back: 'Seguir personalizando',
+  },
+
   letter: {
     envelopeLabel: 'Abrir la carta',
     greeting: 'Para ti',

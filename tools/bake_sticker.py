@@ -1,6 +1,6 @@
 """
 Hornea en las fotos de flores el estilo «sticker» que antes se dibujaba en vivo
-con 4 filtros CSS drop-shadow por flor (contorno blanco, brillo rosado y sombra).
+con 4 filtros CSS drop-shadow por flor (contorno, brillo y sombras).
 Esos filtros se recalculaban en cada cuadro mientras las flores se movían y, en
 el iPhone, poner y quitar flores rápido agotaba la memoria y Safari recargaba la
 página. Horneado, el navegador solo dibuja imágenes.
@@ -38,14 +38,19 @@ def bake(im: Image.Image) -> Image.Image:
     base = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     base.paste(im, (PAD, PAD), im)
     a = base.getchannel('A')
-    grown = a.filter(ImageFilter.MaxFilter(5))  # 2 px alrededor de la silueta
-    outline = grown.filter(ImageFilter.GaussianBlur(0.6))
-    glow = grown.filter(ImageFilter.GaussianBlur(7))
-    shadow = ImageChops.offset(a, 0, 6).filter(ImageFilter.GaussianBlur(5))
+    # Refinamiento 2026-12-07: menos «sticker» y más profundidad. El contorno es
+    # de 1 px, cálido y semitransparente (antes 2 px blanco puro); el brillo es
+    # champán y más tenue; y hay dos sombras: una de contacto, corta y oscura,
+    # y otra amplia y suave, para que cada flor se asiente sobre las de atrás.
+    rim = a.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(0.6))
+    glow = a.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(6))
+    contact = ImageChops.offset(a, 0, 2).filter(ImageFilter.GaussianBlur(2))
+    shadow = ImageChops.offset(a, 1, 7).filter(ImageFilter.GaussianBlur(6))
     out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    out = Image.alpha_composite(out, layer(shadow, (90, 35, 52), 0.22))
-    out = Image.alpha_composite(out, layer(glow, (255, 235, 242), 0.75))
-    out = Image.alpha_composite(out, layer(outline, (255, 255, 255), 1.0))
+    out = Image.alpha_composite(out, layer(shadow, (64, 24, 36), 0.3))
+    out = Image.alpha_composite(out, layer(contact, (64, 24, 36), 0.18))
+    out = Image.alpha_composite(out, layer(glow, (255, 232, 214), 0.2))
+    out = Image.alpha_composite(out, layer(rim, (255, 249, 242), 0.82))
     return Image.alpha_composite(out, base)
 
 

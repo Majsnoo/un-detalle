@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { AnimatedImg, tf } from './AnimatedImg';
-import { forwardRef, useCallback, useImperativeHandle, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { HEART_SPRITES, PETAL_SPRITES, SPARKLE_SPRITES, nid, pick, rand } from '../lib/perf';
 
 export interface EffectsHandle {
@@ -143,15 +143,55 @@ export const Effects = forwardRef<EffectsHandle, { lowPower: boolean }>(function
   );
 });
 
-/** Pétalos que cruzan la pantalla lentamente (ambiente) */
+/**
+ * Pétalos que flotan despacio por la pantalla en tres profundidades (lejos:
+ * pequeños y tenues; cerca: grandes, desenfocados y algo más rápidos), con un
+ * vaivén suave y un leve giro en 3D. Web Animations API con valores concretos.
+ */
 export function DriftingPetals({ count }: { count: number }) {
   const [petals] = useState(() =>
-    Array.from({ length: count }, (_, i) => ({ i, src: PETAL_SPRITES[i % PETAL_SPRITES.length], top: rand(-10, 70), size: rand(16, 30), dur: rand(16, 28), delay: -rand(0, 28), sway: rand(40, 120) })),
+    Array.from({ length: count }, (_, i) => {
+      const depth = i % 5 === 4 ? 2 : i % 2; // 0 lejos · 1 medio · 2 cerca
+      const n = 1 + (i % 9);
+      return {
+        i,
+        depth,
+        src: depth === 2 ? `assets/particles/petals-${n}-soft.webp` : PETAL_SPRITES[n - 1],
+        top: rand(-8, 62),
+        size: depth === 0 ? rand(10, 14) : depth === 1 ? rand(16, 22) : rand(30, 38),
+        o: depth === 0 ? 0.45 : depth === 1 ? 0.75 : 0.55,
+        dur: depth === 0 ? rand(40, 52) : depth === 1 ? rand(30, 40) : rand(22, 28),
+        delay: -rand(0, 40),
+        fall: rand(0.22, 0.45),
+        sway: rand(26, 54),
+        spin: rand(140, 300) * (i % 2 ? 1 : -1),
+        flip: rand(50, 110),
+      };
+    }),
   );
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = ref.current;
+    if (!root || typeof root.animate !== 'function') return;
+    const W = window.innerWidth * 1.15 + 80;
+    const H = window.innerHeight;
+    const anims = [...root.querySelectorAll<HTMLImageElement>('.drift__p')].map((el, k) => {
+      const p = petals[k];
+      const at = (t: number) => {
+        const x = W * t;
+        const y = H * p.fall * t + Math.sin(t * Math.PI * 3) * p.sway;
+        return `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(p.spin * t).toFixed(1)}deg) rotateX(${(Math.sin(t * Math.PI * 4) * p.flip).toFixed(1)}deg)`;
+      };
+      const frames = [0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => ({ offset: t, transform: at(t), opacity: t === 0 || t === 1 ? 0 : p.o }));
+      frames[1] = { ...frames[1], opacity: p.o };
+      return el.animate(frames, { duration: p.dur * 1000, delay: p.delay * 1000, iterations: Infinity, easing: 'linear' });
+    });
+    return () => anims.forEach((a) => a.cancel());
+  }, [petals]);
   return (
-    <div className="drift" aria-hidden="true">
+    <div className="drift" aria-hidden="true" ref={ref}>
       {petals.map((p) => (
-        <img key={p.i} src={p.src} alt="" className="drift__p" style={{ top: `${p.top}%`, width: p.size, animationDuration: `${p.dur}s`, animationDelay: `${p.delay}s`, ['--sway' as string]: `${p.sway}px` }} />
+        <img key={p.i} src={p.src} alt="" className={`drift__p drift__p--d${p.depth}`} style={{ top: `${p.top}%`, width: p.size }} />
       ))}
     </div>
   );

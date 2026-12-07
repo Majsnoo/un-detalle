@@ -24,6 +24,8 @@ export interface Placed {
   special?: boolean;
   /** Pieza vectorial: se dibuja como SVG en la página (la exportación lo convierte en imagen) */
   svg?: string;
+  /** Profundidad de la flor: 0 = atrás (arriba, en penumbra) · 1 = delante (abajo, iluminada) */
+  tone?: number;
 }
 
 export interface Layout {
@@ -100,6 +102,7 @@ export function computeLayout(comp: Composition): Layout {
       originY: 1,
       z: 300 + Math.round(cy),
       special: k === 0,
+      tone: clamp((cy - (dome.cy - dome.ry)) / (dome.ry * 1.6), 0, 1),
     });
   });
 

@@ -83,4 +83,4 @@ if __name__ == '__main__':
     soft_background('garden', 4.5, 0.85, 1.08, 'garden-soft.webp')
     soft_background('bokeh', 1.2, 1, 1, 'bokeh-soft.webp')
     merge_screen('garden-soft.webp', 'bokeh-soft.webp', 0.45, 'garden-bokeh.webp')
-    halo_rays()
+    # halo_rays(): ya no se usa (refinamiento 2026-12-07: luz cálida difusa en vez de rayos)

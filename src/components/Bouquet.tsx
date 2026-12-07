@@ -305,7 +305,18 @@ export const Bouquet = memo(function Bouquet({ editing, onBouquetTap, onFlowerTa
               {p.svg ? (
                 <div className="piece__svg" dangerouslySetInnerHTML={{ __html: p.svg }} />
               ) : (
-                <img src={p.src} alt="" draggable={false} decoding="async" className="piece__img" />
+                <>
+                  <img
+                    src={p.src}
+                    alt=""
+                    draggable={false}
+                    decoding="async"
+                    className="piece__img"
+                    // profundidad: las flores de atrás algo más en penumbra y las de delante más vivas (ajuste de color fijo, barato)
+                    style={p.tone !== undefined ? { filter: `brightness(${(0.97 + 0.06 * p.tone).toFixed(3)}) saturate(${(1 + 0.06 * p.tone).toFixed(3)})` } : undefined}
+                  />
+                  {p.key === 'ribbon' && <span className="piece__sheen" aria-hidden="true" style={{ WebkitMaskImage: `url(${p.src})`, maskImage: `url(${p.src})` }} />}
+                </>
               )}
             </div>
           </div>

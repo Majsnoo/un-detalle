@@ -1,9 +1,11 @@
 /**
- * Envoltorio en estilo digital (vector), inspirado en los ramos de papel
- * esmerilado: alas laterales detrás de las flores, un pliego delantero en
- * forma de bolsillo y una cola larga de papel bajo el lazo.
- * Se genera como SVG en el lienzo de 1000 × 1100 y se usa como imagen
- * (data URI), en pantalla y al exportar el PNG.
+ * Envoltorio vectorial inspirado en los ramos de papel esmerilado: interior del
+ * cono, pliego delantero en forma de tulipán con pliegues naturales, grano de
+ * papel (textura en multiplicar), luz coherente (principal arriba a la izquierda,
+ * sombra hacia el cuello), ribete champán, sombra de contacto del borde sobre
+ * las flores y del lazo sobre el papel, y la cola bajo el lazo.
+ * Se genera como SVG en el lienzo de 1000 × 1100: en la página va insertado y
+ * al exportar el PNG se convierte en imagen (con la textura incrustada).
  */
 
 import { CANVAS } from '../model/types';
@@ -16,18 +18,22 @@ export interface WrapPalette {
   edge: string;
   /** Opacidad del papel (esmerilado y translúcidos < 1) */
   alpha: number;
+  /** Ribete fino del borde (champán; dorado en el negro) */
+  trim: string;
+  /** Intensidad del grano de papel (multiplicar) */
+  grain: number;
 }
 
 export const WRAP_PALETTES: Record<string, WrapPalette> = {
-  frosted: { light: '#ffffff', mid: '#f3f5f4', dark: '#d9dfdd', edge: '#ffffff', alpha: 0.9 },
-  pink: { light: '#ffe8ef', mid: '#f9c6d3', dark: '#eaa0b4', edge: '#fff6f8', alpha: 0.95 },
-  white: { light: '#ffffff', mid: '#f7f1f2', dark: '#e2d6d9', edge: '#ffffff', alpha: 1 },
-  cream: { light: '#fff9ee', mid: '#f4e5cb', dark: '#dfc7a0', edge: '#fffaf0', alpha: 1 },
-  kraft: { light: '#eed6b4', mid: '#d8b287', dark: '#ba8e5e', edge: '#f7e7cf', alpha: 1 },
-  transparent: { light: '#ffffff', mid: '#f6f3f5', dark: '#e2dbe0', edge: '#ffffff', alpha: 0.55 },
-  'pink-transparent': { light: '#fff1f5', mid: '#fbcfdb', dark: '#f0a9bc', edge: '#ffffff', alpha: 0.62 },
-  lavender: { light: '#f5efff', mid: '#ddd0f6', dark: '#bfaae6', edge: '#ffffff', alpha: 0.95 },
-  black: { light: '#5b5056', mid: '#352d31', dark: '#1d181b', edge: '#e2c17f', alpha: 1 },
+  frosted: { light: '#ffffff', mid: '#f3f5f4', dark: '#d9dfdd', edge: '#ffffff', alpha: 0.9, trim: '#d9bf98', grain: 0.55 },
+  pink: { light: '#ffe8ef', mid: '#f9c6d3', dark: '#eaa0b4', edge: '#fff6f8', alpha: 0.95, trim: '#e0b48f', grain: 0.5 },
+  white: { light: '#ffffff', mid: '#f7f1f2', dark: '#e2d6d9', edge: '#ffffff', alpha: 1, trim: '#d9bf98', grain: 0.55 },
+  cream: { light: '#fff9ee', mid: '#f4e5cb', dark: '#dfc7a0', edge: '#fffaf0', alpha: 1, trim: '#cfa877', grain: 0.6 },
+  kraft: { light: '#eed6b4', mid: '#d8b287', dark: '#ba8e5e', edge: '#f7e7cf', alpha: 1, trim: '#f1dcb9', grain: 0.75 },
+  transparent: { light: '#ffffff', mid: '#f6f3f5', dark: '#e2dbe0', edge: '#ffffff', alpha: 0.55, trim: '#dcc6a4', grain: 0.3 },
+  'pink-transparent': { light: '#fff1f5', mid: '#fbcfdb', dark: '#f0a9bc', edge: '#ffffff', alpha: 0.62, trim: '#e3bb97', grain: 0.3 },
+  lavender: { light: '#f5efff', mid: '#ddd0f6', dark: '#bfaae6', edge: '#ffffff', alpha: 0.95, trim: '#d8bf9c', grain: 0.5 },
+  black: { light: '#5b5056', mid: '#352d31', dark: '#1d181b', edge: '#e2c17f', alpha: 1, trim: '#e2c17f', grain: 0.35 },
 };
 
 export interface WrapGeom {
@@ -42,6 +48,10 @@ export const NECK_Y = 790;
 /** Largo de la cola de papel bajo el lazo */
 const TAIL = 265;
 const VIEW = `0 0 ${CANVAS.w} ${CANVAS.h}`;
+/** Grano de papel (del paquete de mejoras); relativa para que funcione bajo /un-detalle/ */
+export const GRAIN_HREF = 'assets/textures/paper-grain.webp';
+const grainImage = (clip: string, k: number) =>
+  `<image href="${GRAIN_HREF}" x="0" y="0" width="${CANVAS.w}" height="${CANVAS.h}" preserveAspectRatio="none" clip-path="url(#${clip})" opacity="${k}" style="mix-blend-mode:multiply"/>`;
 
 const f = (n: number) => n.toFixed(1);
 type Pt = [number, number];
@@ -80,7 +90,10 @@ export function wrapBackSvg(wrap: string, g: WrapGeom): string {
   const L: Pt = [cx - rx * 1.1, cy + ry * 0.06];
   const R: Pt = [cx + rx * 1.1, cy + ry * 0.0];
   const inner = `M${P(L)} C${P([cx - rx * 0.95, cy - ry * 0.55])} ${P([cx + rx * 0.95, cy - ry * 0.6])} ${P(R)} L${P([cx + 40, NECK_Y])} L${P([cx - 40, NECK_Y])} Z`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW}"><defs><radialGradient id="ki" cx="0.5" cy="0.62" r="0.62"><stop offset="0" stop-color="${p.dark}"/><stop offset="1" stop-color="${p.mid}"/></radialGradient></defs><path d="${inner}" fill="url(#ki)" opacity="${p.alpha}"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW}"><defs><radialGradient id="ki" cx="0.5" cy="0.62" r="0.62"><stop offset="0" stop-color="${p.dark}"/><stop offset="1" stop-color="${p.mid}"/></radialGradient>
+<linearGradient id="kh" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#3a1f2a" stop-opacity="0"/><stop offset="1" stop-color="#3a1f2a" stop-opacity="0.22"/></linearGradient>
+<clipPath id="kclip"><path d="${inner}"/></clipPath></defs>
+<g opacity="${p.alpha}"><path d="${inner}" fill="url(#ki)"/>${grainImage('kclip', p.grain * 0.8)}<path d="${inner}" fill="url(#kh)"/></g></svg>`;
 }
 
 /**
@@ -115,15 +128,53 @@ export function wrapFrontSvg(wrap: string, g: WrapGeom): string {
   const tailL = `M${f(X(-44))} ${N} L${f(X(-104))} ${T - 22} L${f(X(-8))} ${T - 12} L${f(X(4))} ${N} Z`;
   const tailR = `M${f(X(-6))} ${N} L${f(X(18))} ${T - 8} L${f(X(110))} ${T - 32} L${f(X(46))} ${N} Z`;
   const tailC = `M${f(X(-22))} ${N} L${f(X(-52))} ${T} L${f(X(48))} ${T + 2} L${f(X(24))} ${N} Z`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW}"><g opacity="${Math.min(1, p.alpha + 0.08)}">${defs(p, 'q')}
+  const rim = `M${P(L)} Q${P(C)} ${P(R)}`;
+  // Pliegues naturales: dobleces que nacen en el borde y convergen en el cuello,
+  // con espaciado, curva e intensidad algo irregulares (deterministas)
+  const PLEATS = 8;
+  const jitter = [0.18, -0.22, 0.08, -0.12, 0.24, -0.06, 0.15, -0.2];
+  const power = [0.75, 1, 0.6, 0.9, 0.7, 1, 0.65, 0.85];
+  let pleats = '';
+  for (let i = 1; i <= PLEATS; i++) {
+    const t = (i + jitter[i - 1] * 0.6) / (PLEATS + 1);
+    const top = qAt(L, C, R, t);
+    const bot: Pt = [cx + (t - 0.5) * 64, N + 2];
+    const mid: Pt = [(top[0] + bot[0]) / 2 + (t - 0.5) * rx * 0.22, (top[1] + bot[1]) / 2 + 12];
+    const d = `M${P(top)} Q${P(mid)} ${P(bot)}`;
+    const k = power[i - 1] * (0.55 + 0.45 * Math.sin(Math.PI * t)); // más marcados en el centro
+    pleats += `<path d="${d}" fill="none" stroke="#3a1f2a" stroke-opacity="${(0.06 * k).toFixed(3)}" stroke-width="14" stroke-linecap="round" transform="translate(5 0)"/>`;
+    pleats += `<path d="${d}" fill="none" stroke="#3a1f2a" stroke-opacity="${(0.05 * k).toFixed(3)}" stroke-width="3" stroke-linecap="round" transform="translate(1.6 0)"/>`;
+    pleats += `<path d="${d}" fill="none" stroke="#ffffff" stroke-opacity="${(0.32 * k).toFixed(3)}" stroke-width="1.6" stroke-linecap="round"/>`;
+  }
+  // Sombra de contacto que el borde del papel proyecta sobre las flores (por
+  // encima del borde): varias pasadas anchas y tenues imitan un desenfoque sin filtros
+  let rimShade = '';
+  for (const [w, dy] of [[18, 8], [34, 16], [54, 26]] as const)
+    rimShade += `<path d="${rim}" transform="translate(0 ${-dy})" fill="none" stroke="url(#qrs)" stroke-width="${w}" stroke-linecap="butt"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW}"><defs>${defs(p, 'q').replace(/^<defs>|<\/defs>$/g, '')}
+<linearGradient id="qrs" gradientUnits="userSpaceOnUse" x1="${f(L[0])}" y1="0" x2="${f(R[0])}" y2="0"><stop offset="0" stop-color="#3a1424" stop-opacity="0"/><stop offset="0.18" stop-color="#3a1424" stop-opacity="0.1"/><stop offset="0.82" stop-color="#3a1424" stop-opacity="0.1"/><stop offset="1" stop-color="#3a1424" stop-opacity="0"/></linearGradient>
+<radialGradient id="qkey" cx="0.28" cy="0.18" r="0.75"><stop offset="0" stop-color="#fff8ee" stop-opacity="0.5"/><stop offset="0.55" stop-color="#fff8ee" stop-opacity="0"/></radialGradient>
+<linearGradient id="qneck" gradientUnits="userSpaceOnUse" x1="0" y1="${f(C[1] * 0.5 + L[1] * 0.5)}" x2="0" y2="${N}"><stop offset="0" stop-color="#3a1f2a" stop-opacity="0"/><stop offset="1" stop-color="#3a1f2a" stop-opacity="0.16"/></linearGradient>
+<radialGradient id="qbow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3a1424" stop-opacity="0.2"/><stop offset="1" stop-color="#3a1424" stop-opacity="0"/></radialGradient>
+<clipPath id="qbody"><path d="${full}"/></clipPath>
+<clipPath id="qall"><path d="${full}"/><path d="${tailL}"/><path d="${tailR}"/><path d="${tailC}"/></clipPath>
+</defs>
+${rimShade}
+<g opacity="${Math.min(1, p.alpha + 0.08)}">
 <path d="${tailL}" fill="url(#qa)" stroke="${p.dark}" stroke-opacity="0.22" stroke-width="1.5"/>
 <path d="${tailR}" fill="url(#qb)" stroke="${p.dark}" stroke-opacity="0.22" stroke-width="1.5"/>
 <path d="${tailC}" fill="url(#qc)" stroke="${p.dark}" stroke-opacity="0.18" stroke-width="1.5"/>
+<path d="M${f(X(-30))} ${N + 20} L${f(X(-44))} ${T - 16} M${f(X(30))} ${N + 20} L${f(X(60))} ${T - 24}" stroke="#3a1f2a" stroke-opacity="0.08" stroke-width="4"/>
 <path d="${full}" fill="url(#qc)" stroke="${p.dark}" stroke-opacity="0.22" stroke-width="1.5" stroke-linejoin="round"/>
+<g clip-path="url(#qbody)">${pleats}</g>
 <path d="${faceR}" fill="${p.dark}" fill-opacity="0.16"/>
-<path d="${flapEdge}" fill="none" stroke="#3a2a30" stroke-opacity="0.08" stroke-width="10" stroke-linecap="round"/>
+<path d="${flapEdge}" fill="none" stroke="#3a2a30" stroke-opacity="0.1" stroke-width="12" stroke-linecap="round"/>
 <path d="${flap}" fill="url(#qa)" fill-opacity="0.96" stroke="${p.dark}" stroke-opacity="0.18" stroke-width="1.5" stroke-linejoin="round"/>
-${roll(`M${P(L)} Q${P(C)} ${P(R)}`, p)}
+${grainImage('qall', p.grain)}
+<g clip-path="url(#qbody)"><rect x="0" y="0" width="${CANVAS.w}" height="${CANVAS.h}" fill="url(#qkey)"/><rect x="0" y="0" width="${CANVAS.w}" height="${CANVAS.h}" fill="url(#qneck)"/></g>
+<ellipse cx="${cx}" cy="${N + 34}" rx="${f(88 * s)}" ry="24" fill="url(#qbow)"/>
+${roll(rim, p)}
+<path d="${rim}" transform="translate(0 -3.5)" fill="none" stroke="${p.trim}" stroke-opacity="0.85" stroke-width="1.6" stroke-linecap="round"/>
 </g></svg>`;
 }
 
