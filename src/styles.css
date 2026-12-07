@@ -535,21 +535,16 @@ img {
   transform-style: preserve-3d;
   color: var(--ink);
 }
-.letter::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(150, 100, 90, 0.18), transparent);
-}
 .letter__body {
   position: relative;
   z-index: 1;
+  /* carta centrada, con las líneas repartidas de forma pareja */
+  text-align: center;
+  text-wrap: pretty;
 }
 .letter__greeting {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
+  text-wrap: balance;
   font-family: var(--serif);
   font-style: italic;
   font-weight: 500;
@@ -565,7 +560,7 @@ img {
 .letter__sign {
   margin-top: 18px !important;
   font-style: italic;
-  text-align: right;
+  text-align: center;
   color: var(--rose);
 }
 .letter__close {
