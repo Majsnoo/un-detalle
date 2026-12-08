@@ -50,15 +50,15 @@ export const content = {
     envelopeLabel: 'Abrir la carta',
     greeting: 'Para ti',
     paragraphs: [
-      'No necesitaba una ocasión especial para darte flores. Aunque estas son virtuales, quería darte un detallito. Simplemente quería regalarte algo bonito y, con suerte, hacerte sonreír.',
+      'No necesitaba una ocasión especial para darte flores. Aunque estas son virtuales, quería darte un detallito. Simplemente quería regalarte algo bonito y, con suerte, hacerte sonreír. ya que tienes la sonrisa mas linda de este mundo.',
       'Lo mejor de estas flores es que nunca se marchitarán, y puedes hacerlas tan bonitas como quieras.',
       'Espero que te guste este pequeñito detalle. ♡',
     ],
     /** Firma opcional ('' para ocultarla) */
-    signature: '',
+    signature: 'ATT: A.M.',
   },
 
-  surprises: {
+  surprises: {                                                                    
     butterflyAfterTouches: 5,
     completeBouquetAt: 15,
   },
