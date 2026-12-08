@@ -6,6 +6,7 @@ import { Bouquet } from './components/Bouquet';
 import { Configurator } from './components/Configurator';
 import { DriftingPetals, Effects, type EffectsHandle } from './components/Effects';
 import { Envelope } from './components/Letter';
+import { Note, SendButton } from './components/Note';
 import { StartScreen } from './components/StartScreen';
 import { content } from './config/content';
 import type { Placed } from './model/layout';
@@ -143,6 +144,8 @@ export default function App() {
             </motion.div>
           )}
 
+          {ready && !editing && !finale && <Note />}
+
           <AnimatePresence>
             {editing && <Configurator key="studio" onClose={closeStudio} onExport={exportPng} onAdded={onFlowerAdded} onFinish={finish} />}
           </AnimatePresence>
@@ -159,7 +162,9 @@ export default function App() {
               <p className="finale__title">{content.finale.title}</p>
               <p className="finale__msg">{content.finale.message}</p>
               <div className="finale__actions">
-                <button className="btn btn--primary" onClick={() => void exportPng()}>
+                {/* la foto se prepara cuando ya pasó lo más fuerte de la lluvia de pétalos */}
+                <SendButton className="btn btn--primary" prepareAfter={1800} />
+                <button className="btn btn--ghost" onClick={() => void exportPng()}>
                   {content.finale.save}
                 </button>
                 <button className="btn btn--ghost" onClick={backToStudio}>

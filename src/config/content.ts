@@ -24,6 +24,19 @@ export const content = {
     petals: 'Lluvia de pétalos',
   },
 
+  /**
+   * Cartita en una esquina: invita a enviar el ramo. En computadora se ve abierta
+   * junto al ramo; en el teléfono es una notita doblada que se abre al tocarla.
+   */
+  note: {
+    folded: 'Léeme ♡',
+    text: 'Puedes personalizar este ramo como a ti más te guste. Cuando termines, si quieres, puedes enviarme cómo te quedó tu ramo.',
+    button: 'Enviar ramo',
+    preparing: 'Preparando…',
+    again: 'Toca otra vez',
+    saved: 'Imagen guardada ♡',
+  },
+
   /** Sorpresa final («He terminado mi ramo ♡» en la floristería) */
   finale: {
     button: 'He terminado mi ramo ♡',

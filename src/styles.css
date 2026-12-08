@@ -1074,6 +1074,225 @@ img {
   text-decoration-color: currentColor;
 }
 
+/* ============================ Cartita ============================ */
+/* Abierta a la izquierda del ramo cuando cabe (el sobre está a la derecha); si no,
+   doblada en la esquina de abajo y se abre al tocarla (Note.tsx decide cuál). */
+.note {
+  position: absolute;
+  z-index: 5;
+  animation: note-in 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.5s both;
+}
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(-8deg);
+  }
+}
+.note--card,
+.note__pop {
+  padding: 28px 20px 20px;
+  background:
+    linear-gradient(rgba(251, 245, 234, 0.55), rgba(251, 245, 234, 0.55)),
+    url('/assets/textures/paper-ivory.webp') 0 0 / 240px repeat,
+    #fbf4e8;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 22px 40px -18px rgba(40, 12, 22, 0.6),
+    0 6px 14px -6px rgba(40, 12, 22, 0.35);
+  color: var(--ink);
+  text-align: center;
+}
+.note--card::before,
+.note__pop::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(196, 154, 112, 0.45);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.note--card {
+  /* mismo cálculo que el sobre, pero del lado izquierdo del ramo */
+  right: calc(50% + min(92vw, calc((100dvh - 230px) / 1.1), 720px) / 2 + 28px);
+  bottom: 12%;
+  transform: rotate(-2.5deg);
+  transform-origin: 50% 100%;
+}
+/* cinta adhesiva que «pega» la cartita */
+.note__tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 76px;
+  height: 22px;
+  translate: -50% 0;
+  rotate: -4deg;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.28)),
+    rgba(232, 164, 180, 0.78);
+  clip-path: polygon(0 10%, 5% 0, 95% 0, 100% 12%, 97% 50%, 100% 88%, 95% 100%, 5% 100%, 0 90%, 3% 50%);
+  pointer-events: none;
+}
+.note__text {
+  position: relative;
+  margin: 0 0 14px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.note__send {
+  position: relative;
+  min-height: 40px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c98292, #a95e72);
+  color: #fffaf6;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 22px -12px rgba(120, 45, 70, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: transform 0.3s var(--ease);
+}
+@media (hover: hover) {
+  .note__send:hover {
+    transform: translateY(-1px);
+  }
+}
+.note__send:active {
+  transform: scale(0.97);
+}
+
+/* Doblada: un papelito con líneas, la esquina doblada y «Léeme ♡» */
+.note--folded {
+  left: max(2vw, calc(50% - min(92vw, calc((100dvh - 230px) / 1.1), 720px) / 2 - 140px));
+  bottom: 12%;
+  width: 100px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: rotate(-6deg);
+  cursor: pointer;
+}
+.note--folded::before {
+  /* sombra suave y fija bajo la notita (como la del sobre) */
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -8%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(80, 30, 45, 0.32), rgba(80, 30, 45, 0));
+  pointer-events: none;
+}
+.note__paper {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.05;
+  animation: bob 3.6s ease-in-out 0.8s infinite;
+  will-change: transform;
+}
+.note__paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(transparent 0 15px, rgba(196, 154, 112, 0.22) 15px 16px) 0 12px / 100% calc(100% - 24px) no-repeat,
+    linear-gradient(rgba(251, 245, 234, 0.55), rgba(251, 245, 234, 0.55)),
+    url('/assets/textures/paper-ivory.webp') 0 0 / 200px repeat,
+    #fbf4e8;
+  clip-path: polygon(0 0, 100% 0, 100% 76%, 78% 100%, 0 100%);
+}
+.note__paper::after {
+  /* esquina doblada */
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 22%;
+  height: 24%;
+  background: linear-gradient(to top left, transparent 50%, #e8d6bd 50%, #f3e6d3);
+  border-radius: 0 0 0 3px;
+}
+.note--folded .note__tape {
+  top: -7px;
+  width: 46px;
+  height: 15px;
+}
+.note__label {
+  position: relative;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(0.82rem, 3.6vw, 1rem);
+  color: var(--rose);
+  rotate: -4deg;
+}
+.note__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 64;
+  background: rgba(45, 18, 28, 0.32);
+  animation: note-fade 0.3s ease both;
+}
+@keyframes note-fade {
+  from {
+    opacity: 0;
+  }
+}
+.note__pop {
+  position: fixed;
+  z-index: 65;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  width: min(330px, calc(100vw - 40px));
+  translate: -50% 0;
+  padding: 44px 26px 22px;
+  transform-origin: 0% 100%;
+  animation: note-pop 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.1) both;
+}
+@keyframes note-pop {
+  from {
+    opacity: 0;
+    transform: translate(-30%, 40px) scale(0.5) rotate(-6deg);
+  }
+}
+.note__close {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.note__close svg {
+  width: 18px;
+  height: 18px;
+}
+html.calm .note,
+html.calm .note__paper,
+html.calm .note__pop,
+html.calm .note__scrim {
+  animation: none;
+}
+
 /* ============================ Sorpresa final ============================ */
 .finale {
   display: grid;
@@ -1369,6 +1588,11 @@ input[type='range'] {
     right: 4px;
     bottom: 2%;
     width: clamp(78px, 20vw, 110px);
+  }
+  .note--folded {
+    left: 6px;
+    bottom: 2.5%;
+    width: clamp(70px, 18vw, 100px);
   }
   .app--editing {
     padding-bottom: 0;
