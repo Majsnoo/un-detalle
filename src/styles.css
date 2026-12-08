@@ -1293,6 +1293,28 @@ html.calm .note__scrim {
   animation: none;
 }
 
+/* ============================ Derechos de autor ============================ */
+/* Abajo, centrado y muy tenue; no recibe toques. Queda detrás de .app (z-index 2),
+   así que la floristería del teléfono y la carta lo tapan. */
+.copyright {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(4px + env(safe-area-inset-bottom));
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: #fffaf6;
+  opacity: 0.38;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 /* ============================ Sorpresa final ============================ */
 .finale {
   display: grid;

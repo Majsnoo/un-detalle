@@ -9,6 +9,8 @@ export const content = {
    * «Efectos de animación» apagado) se quitan el fondo animado y la intro.
    */
   respectReducedMotion: false,
+  /** Derechos de autor: abajo, centrado y muy tenue en todas las pantallas */
+  copyright: 'Angel Majano - Copyright',
   skipIntro: 'Saltar',
   tapHint: 'Toca el ramo o cualquier flor',
 
@@ -55,7 +57,7 @@ export const content = {
       'Espero que te guste este pequeñito detalle. ♡',
     ],
     /** Firma opcional ('' para ocultarla) */
-    signature: 'ATT: A.M.',
+    signature: 'ATT: Angel Majano',
   },
 
   surprises: {                                                                    

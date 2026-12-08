@@ -197,6 +197,9 @@ export default function App() {
       </AnimatePresence>
 
       <Effects ref={effects} lowPower={lowPower} />
+
+      {/* detrás de la página (z-index 1 < .app): la floristería y la carta lo tapan */}
+      <footer className="copyright">{content.copyright}</footer>
     </>
   );
 }
